@@ -21,7 +21,8 @@ MAX_BYTES = 1_048_576  # 1 MiB gate
 
 
 def check_png(path):
-    """Fail loudly unless the shipped asset is a 1024x1024 PNG."""
+    """Fail loudly unless the shipped asset is a 1024x1024 PNG
+    within the 1 MiB gate, so a bad asset never reaches /output."""
     with open(path, "rb") as fh:
         header = fh.read(24)
     if len(header) < 24 or header[:8] != PNG_SIGNATURE:
